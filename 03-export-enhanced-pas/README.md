@@ -2,34 +2,21 @@
 
 > QUANTIFI · 2026 Fall · Exploratory team project (최종 채택되지 않음)
 
-> **연구 질문:** 새로운 데이터를 추가하면 기존 의사결정 모델의 성능이 실제로 개선되는가?
+**가격+수출 50:50 비교 실험 | CAGR 33.76% · Sharpe 1.3504 · MDD −31.60%**
 
-[Backtest Notebook](backtest.ipynb) · [데이터 및 방법론](#problem--data-workflow) · [연구 한계](#limitations--reproducibility)
+## 주요 산출물
 
-## 연구 질문
+[Python Notebook](backtest.ipynb) · [검증 그래프](assets/) · [샘플 데이터 및 명세](sample_data/README.md)
+
+[연구 질문 및 배경](#연구-질문-및-배경) · [한눈에 보기](#한눈에-보기) · [데이터 및 전처리](#데이터-및-전처리) · [핵심 방법론과 수식](#핵심-방법론과-수식) · [백테스트 결과](#백테스트-결과) · [통계적 검증 및 민감도 분석](#통계적-검증-및-민감도-분석) · [연구 참여 내용](#연구-참여-내용) · [실행 방법 및 데이터 명세](#실행-방법-및-데이터-명세) · [연구의 한계](#연구의-한계)
+
+## 연구 질문 및 배경
+
+기존 가격 기반 투자전략을 개선하기 위해 산업별 수출 정보를 추가하면 더 유용한 판단 기준을 만들 수 있는지 검토했다. 팀원들과 수출 데이터 확보 및 가공에 많은 시간을 투자했고, 새로운 정보를 결합한 전략과 기존 전략을 비교했다.
 
 1. 기업별 수출액과 산업분류를 일관된 기준으로 연결할 수 있는가?
 2. 기업별 구축안의 적합성이 부족할 때 어떤 대체 데이터가 가능한가?
 3. 산업별 수출 신호의 추가가 가격 신호만 사용한 경우보다 유효한가?
-
-## 대표 차트
-
-![Fixed30 PAS vs PAS + Export 50:50 — net NAV](assets/notebook-nav.webp)
-
-*원본 `main.ipynb`의 Fixed30 백테스트 셀에 저장된 누적수익률 그림을 축소한 이미지입니다. 동일한 Notebook 저장 출력의 성과표를 아래와 같이 정리했습니다.*
-
-| 140개 보유월 | PAS Only | PAS + Export 50:50 |
-| --- | ---: | ---: |
-| Net CAGR | 34.13% | 33.76% |
-| Sharpe (Rf 차감 전) | 1.3113 | 1.3504 |
-| MDD | -43.63% | -31.60% |
-| 연변동성 | 25.04% | 23.88% |
-
-성과표와 그래프는 Notebook에 저장된 Fixed30 50:50 본 실험의 실행 결과다.
-
-## English summary
-
-An exploratory Korean equity long/short study compares price-asymmetry signals with a combination of price signals and industry export-growth acceleration. The team explored firm-level export collection before adopting industry-level K-stat data. In the main 50:50 experiment, drawdown and Sharpe improved, but CAGR fell slightly and drawdown remained high. The strategy was not adopted as the final approach.
 
 ## 한눈에 보기
 
@@ -43,25 +30,15 @@ An exploratory Korean equity long/short study compares price-asymmetry signals w
 
 대표 성과 및 통계 검정은 Notebook에 저장된 실행 결과입니다.
 
-## Project overview
+### English summary
 
-기존 가격 기반 투자전략을 개선하기 위해 산업별 수출 정보를 추가하면 더 유용한 판단 기준을 만들 수 있는지 검토했다. 팀원들과 수출 데이터 확보 및 가공에 많은 시간을 투자했고, 새로운 정보를 결합한 전략과 기존 전략을 비교했다.
+An exploratory Korean equity long/short study compares price-asymmetry signals with a combination of price signals and industry export-growth acceleration. The team explored firm-level export collection before adopting industry-level K-stat data. In the main 50:50 experiment, drawdown and Sharpe improved, but CAGR fell slightly and drawdown remained high. The strategy was not adopted as the final approach.
 
-## Problem-solving process
-
-1. **문제 정의:** 가격 데이터만 사용하는 전략의 한계를 보완할 수 있는 추가 정보가 필요한지 검토했다.
-2. **데이터 확보 및 가공:** 팀 차원에서 여러 출처의 수출 자료를 탐색하고 기업·산업 데이터와 결합할 수 있는 형태를 검토했다. 출처별 산업분류와 관측주기가 다르다는 점을 고려했다.
-3. **비교 실험:** 최종 실험에서는 산업별 수출 증가율의 변화를 기존 가격 신호와 결합하고, 기존 전략과 동일한 비교 틀 안에서 성과를 검증했다.
-4. **결과에 따른 판단:** 수출 데이터를 결합했을 때 위험 조정 성과와 최대낙폭은 일부 개선되었지만 연환산 수익률은 소폭 낮아졌고, 최대낙폭의 절대 수준도 여전히 높았다.
-5. **대안 탐색:** 해당 전략을 최종 채택하지 않았다. 데이터 추가 자체를 목표로 삼기보다 이미 확보한 데이터에서 더 유용한 특성을 찾고 판단 기준을 재설계하는 접근을 후속 [가격 기반 전략 연구](../00-final-strategy-PAS/)에서 탐구했다.
-
-새로운 정보가 항상 더 나은 해결책을 의미하는 것은 아니며, 기존 접근 방식에 투입한 노력보다 실증 결과와 분석 목적을 기준으로 판단하는 것이 중요하다는 점을 배운 연구다. 후속 연구는 다른 전략 조건을 사용하므로 두 프로젝트의 보고 수치를 직접적인 개선 효과로 해석하지 않는다.
-
-## Problem & data workflow
+## 데이터 및 전처리
 
 금융시장 데이터와 산업별 실물 정보를 연결하여 가격 신호만 사용했을 때와 비교했다. 핵심은 서로 다른 출처·빈도·산업 분류의 데이터를 연결하고 추가 정보의 유효성을 검증하는 것이다.
 
-### Data provenance
+### 데이터 출처
 
 | 데이터 | 유형 | 출처 / 입력 파일 | 처리 |
 |---|---|---|---|
@@ -72,9 +49,9 @@ An exploratory Korean equity long/short study compares price-asymmetry signals w
 | DART 공시 데이터 | 공시·기업 정보 | 금융감독원 DART | 팀 연구에서 기업별 수출액 수집을 탐색; 최종 CSV와의 연결은 미확인 |
 | KOSPI, Rf, SMB, HML, Mom | 요인·시장 | FnGuide DataGuide / Factor_0917.csv | 월별 수익률 및 무위험수익률 변환 |
 
-K-stat은 산업·품목별 수출 통계 출처로 발표 초안에 명시된다. DART와 통계청 자료는 아래의 탐색적 데이터 구축 과정에서도 활용되었다. 현재 확인한 Notebook은 CSV 입력 이후 단계부터 시작하므로 수집 과정과 분석용 CSV의 생성 경로를 구분한다.
+K-stat은 산업·품목별 수출 통계 출처로 발표 초안에 명시된다. DART와 통계청 자료는 아래의 탐색적 데이터 구축 과정에서도 활용되었다. Notebook은 CSV 입력 이후 단계부터 시작하므로 수집 과정과 분석용 CSV의 생성 경로를 구분한다.
 
-## Exploratory data acquisition & quality validation
+### 데이터 구축 및 품질 검토
 
 ### 데이터 구축에서 전략 재검토까지
 
@@ -104,7 +81,24 @@ K-stat은 산업·품목별 수출 통계 출처로 발표 초안에 명시된�
 
 현재 Notebook은 분석용 CSV 입력 이후 단계부터 시작하며 원본 수집 코드와 초기 구축안은 게시하지 않는다. 17.5%는 팀 연구에서 보고한 적용 범위다.
 
-## Data engineering & bias control
+
+
+### 전처리 및 시점 관리
+
+시장·산업·수출 패널을 월말 기준으로 정렬하고, 수출 증가율 변화에 1개월 시차를 적용한다.
+
+
+[입력 CSV 샘플과 데이터 명세](sample_data/README.md)
+
+## 핵심 방법론과 수식
+
+1. **문제 정의:** 가격 데이터만 사용하는 전략의 한계를 보완할 수 있는 추가 정보가 필요한지 검토했다.
+2. **데이터 확보 및 가공:** 팀 차원에서 여러 출처의 수출 자료를 탐색하고 기업·산업 데이터와 결합할 수 있는 형태를 검토했다. 출처별 산업분류와 관측주기가 다르다는 점을 고려했다.
+3. **비교 실험:** 최종 실험에서는 산업별 수출 증가율의 변화를 기존 가격 신호와 결합하고, 기존 전략과 동일한 비교 틀 안에서 성과를 검증했다.
+4. **결과에 따른 판단:** 수출 데이터를 결합했을 때 위험 조정 성과와 최대낙폭은 일부 개선되었지만 연환산 수익률은 소폭 낮아졌고, 최대낙폭의 절대 수준도 여전히 높았다.
+5. **대안 탐색:** 해당 전략을 최종 채택하지 않았다. 데이터 추가 자체를 목표로 삼기보다 이미 확보한 데이터에서 더 유용한 특성을 찾고 판단 기준을 재설계하는 접근을 후속 [가격 기반 전략 연구](../00-final-strategy-PAS/)에서 탐구했다.
+
+새로운 정보가 항상 더 나은 해결책을 의미하는 것은 아니며, 기존 접근 방식에 투입한 노력보다 실증 결과와 분석 목적을 기준으로 판단하는 것이 중요하다는 점을 배운 연구다. 후속 연구는 다른 전략 조건을 사용하므로 두 프로젝트의 보고 수치를 직접적인 개선 효과로 해석하지 않는다.
 
 - 날짜 파싱, 종목 패널 교집합, 거래대금 문자열의 쉼표 제거 및 numeric coercion.
 - 실제 월 마지막 거래일 기준으로 일별·월별 가격, 산업 분류, 시가총액을 정렬. 과거 관측값의 forward fill은 시점 일치 목적이며 오래된 가격의 유효성도 점검해야 한다.
@@ -125,7 +119,26 @@ $LONG=R(MOM)(1-R(SKEW)),\qquad PAS=R(MOM)(1-R(VOL))(1-R(SKEW))$
 - 원본 실행 출력에서 수출 결합안의 평균 5일 리밸런싱 체결률은 89.67%, 양 레그 모두 80%를 만족한 월의 비율은 87.86%. 모든 달이 제약을 만족하는 것은 아니다. 모델상 예상 체결률이며 실제 체결 기록이 아니다.
 - 본 실험에는 공매도 전면 금지 기간을 별도로 제외하는 조건이 없어 실제 운용 가능성과 구분한다.
 
-## Statistical validation & experiment design
+## 백테스트 결과
+
+### 대표 차트
+
+![Fixed30 PAS vs PAS + Export 50:50 — net NAV](assets/notebook-nav.webp)
+
+*Notebook의 누적수익률 비교.*
+
+| 140개 보유월 | PAS Only | PAS + Export 50:50 |
+| --- | ---: | ---: |
+| Net CAGR | 34.13% | 33.76% |
+| Sharpe (Rf 차감 전) | 1.3113 | 1.3504 |
+| MDD | -43.63% | -31.60% |
+| 연변동성 | 25.04% | 23.88% |
+
+성과표와 그래프는 Notebook에 저장된 Fixed30 50:50 본 실험의 실행 결과다.
+
+수출 데이터 결합 시 낙폭이 줄었으나 절대 수준은 여전히 높았다. 가중치 민감도, 5×5 이중정렬, 기간별 및 체결 가능성 검증을 수행했다. 최종 전략으로 채택되지 않은 연구도 비교 실험의 결과로 보존한다. 저장 출력의 Rf 차감 Sharpe는 PAS Only 1.23041, PAS + Export 1.26528로 별도로 보고된다.
+
+## 통계적 검증 및 민감도 분석
 
 main.ipynb의 분위 수익률 차이에 상수항 OLS + HAC(6)를 적용하여 평균 차이의 양측 p-value를 산출했다.
 
@@ -153,40 +166,27 @@ main.ipynb의 분위 수익률 차이에 상수항 OLS + HAC(6)를 적용하여 
 
 원본 main.ipynb의 SAME NET BACKTEST(셀 10, 0부터 시작)의 저장값. 별도의 증분 효과 검정 없이 수출 데이터 추가 효과가 통계적으로 유의하다고 주장하지 않는다.
 
-## Reported results
-
-| Main 50:50 experiment | PAS Only | PAS + Export |
-|---|---:|---:|
-| Net CAGR | 34.13% | 33.76% |
-| Sharpe (Rf 차감 전) | 1.3113 | 1.3504 |
-| MDD | -43.63% | -31.60% |
-
-수출 데이터 결합 시 낙폭이 줄었으나 절대 수준은 여전히 높았다. 가중치 민감도, 5×5 이중정렬, 기간별 및 체결 가능성 검증을 수행했다. 최종 전략으로 채택되지 않은 연구도 비교 실험의 결과로 보존한다. 수치는 원본 main.ipynb 저장 출력이며 독립 재실행하지 않았다. 저장 출력의 Rf 차감 Sharpe는 PAS Only 1.23041, PAS + Export 1.26528로 별도로 보고된다.
-
-## Contribution
+## 연구 참여 내용
 
 팀원들과 데이터 확보 및 가공을 진행한 공동 연구로, 데이터 결합 이후 분석, 신호 설계, 비교 실험 및 검증에 참여했다. pandas, NumPy, statsmodels, Matplotlib 및 AI 보조 코딩 활용.
 
-## Reproducibility
-
-[backtest.ipynb](backtest.ipynb)는 Fixed30 전략 구현 및 검증 코드다. 전체 실행에는 원천 데이터와 보조 모듈 fixed30_execution_regression.py 및 export_month_selection_audit.py가 필요하며 현재 저장소에는 포함되어 있지 않다.
-
-## What we learned | 시행착오와 해석
+### 연구에서 얻은 인사이트
 
 초기 기업별 구축안 폐기와 산업별 대체안의 최종 미채택은 서로 다른 판단이다. 대표 결과는 main.ipynb의 Fixed30 본 실험과 동일 조건에서 계산된 수출 비중 민감도로 한정한다.
 
-## Repository structure & execution
+## 실행 방법 및 데이터 명세
 
-| 경로 | 역할 |
-| --- | --- |
-| [README.md](README.md) | 연구 질문, 방법론, 검증 결과와 한계 |
-| [backtest.ipynb](backtest.ipynb) | 기존 계산 로직과 설명 셀을 포함한 Notebook |
-| [assets/](assets/) | 원본 저장 그래프, 민감도 차트 및 출처 안내 |
+1. Python 환경에 필요한 라이브러리를 설치한다: `pip install -r requirements.txt` (저장소 루트에서 실행).
+2. [데이터 명세](sample_data/README.md)를 참고해 적법하게 확보한 입력 데이터를 준비한다.
+3. Jupyter 또는 VS Code에서 [backtest.ipynb](backtest.ipynb)를 열고 입력 경로를 설정한다.
 
-Jupyter Notebook/VS Code에서 Notebook을 열고 상단의 import 및 입력 경로를 확인한다. 위 데이터 출처 표에 명시된 원천 파일을 이용 권한에 맞게 로컬에 준비해야 한다. 저장소만으로는 완전한 실행을 보장하지 않으며 라이브러리 버전 및 실제 실행 환경은 추가 확인이 필요하다.
+샘플 CSV는 열 구조를 설명하기 위한 합성 데이터로, 전체 백테스트를 실행하거나 공개 성과를 재현할 수 있는 데이터가 아니다.
 
-## Limitations & reproducibility
+전체 진단 셀의 실행에는 `fixed30_execution_regression.py`, `export_month_selection_audit.py` 보조 모듈이 추가로 필요하다(현재 미포함).
+
+## 연구의 한계
 
 매핑·적합도 수치는 근사 내부 설명으로 기준 미확인. 수출 통계 실제 발표일·정정 이력, 매핑 범위, 증분 효과, 보조 모듈 및 원천 수집 코드가 추가 확인 대상이다.
 
 원본 데이터와 내부 발표·보고서는 포함하지 않는다. 보고 성과는 역사적 백테스트이며 실제 운용 결과가 아니다. [전체 포트폴리오로 돌아가기](../).
+
